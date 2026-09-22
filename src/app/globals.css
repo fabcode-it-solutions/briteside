@@ -1,0 +1,474 @@
+@import 'tailwindcss';
+
+/* ── 1. Enable .dark class-based dark mode (required in Tailwind v4) ── */
+
+/* ── 2. Design tokens ─────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 155 91% 40%; /* default, overridden by AccentColorProvider */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 155 30% 90%;
+    --secondary-foreground: 155 50% 25%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 155 30% 93%;
+    --accent-foreground: 155 50% 25%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 85%;
+    --input: 0 0% 88%;
+    --ring: 155 91% 40%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 95%;
+    --primary-foreground: 0 0% 0%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 62.8% 50.6%;
+    --destructive-foreground: 0 0% 95%;
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+  }
+}
+
+/* ── 3. Map tokens → Tailwind utility classes ─────────────────────── */
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  /* Breakpoints */
+  --breakpoint-des-xlg: 1566px;
+  --breakpoint-des-lg: 1440px;
+  --breakpoint-des-md: 1366px;
+  --breakpoint-des-sm: 1280px;
+  --breakpoint-des-xs: 1199px;
+  --breakpoint-tab-lg: 1024px;
+  --breakpoint-tab-md: 990px;
+  --breakpoint-tab-sm: 768px;
+  --breakpoint-mb-xl: 749px;
+  --breakpoint-mb-sm: 390px;
+  --breakpoint-mb-md: 680px;
+
+  /* Animations */
+  --animate-float-up: float-up 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  --animate-float-up-left: float-up-left 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  --animate-float-up-right: float-up-right 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  --animate-pop-in: pop-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ── 4. Base styles ───────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* Single body block — no duplicate outside @layer */
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter, var(--font-sans));
+    position: relative;
+  }
+
+  /* Starfield */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(1px 1px at 20px 30px, white, transparent),
+      radial-gradient(1px 1px at 40px 70px, rgba(255, 255, 255, 0.8), transparent),
+      radial-gradient(1px 1px at 50px 160px, rgba(255, 255, 255, 0.6), transparent),
+      radial-gradient(1px 1px at 90px 40px, white, transparent),
+      radial-gradient(1px 1px at 130px 80px, rgba(255, 255, 255, 0.7), transparent),
+      radial-gradient(1px 1px at 160px 120px, white, transparent),
+      radial-gradient(1px 1px at 200px 50px, rgba(255, 255, 255, 0.5), transparent),
+      radial-gradient(1px 1px at 220px 150px, white, transparent),
+      radial-gradient(1px 1px at 270px 90px, rgba(255, 255, 255, 0.8), transparent),
+      radial-gradient(1px 1px at 300px 200px, white, transparent),
+      radial-gradient(1px 1px at 350px 70px, rgba(255, 255, 255, 0.6), transparent),
+      radial-gradient(1px 1px at 380px 140px, white, transparent),
+      radial-gradient(1px 1px at 420px 30px, rgba(255, 255, 255, 0.7), transparent),
+      radial-gradient(1px 1px at 460px 180px, white, transparent),
+      radial-gradient(1px 1px at 500px 100px, rgba(255, 255, 255, 0.5), transparent);
+    background-repeat: repeat;
+    background-size: 550px 250px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+    opacity: 0;
+  }
+
+  @keyframes twinkle {
+    0% {
+      opacity: 0.4;
+    }
+    100% {
+      opacity: 0.8;
+    }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-muted rounded-full;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/50 rounded-full hover:bg-primary/70 transition-colors;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+  a,
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ── 5. Components ────────────────────────────────────────────────── */
+@layer components {
+  .hover-scale {
+    @apply transition-transform duration-200 hover:scale-105;
+  }
+  .hover-lift {
+    @apply transition-all duration-200 hover:-translate-y-1 hover:shadow-md;
+  }
+}
+
+:root {
+  --font-inter: var(--font-family-primary);
+}
+
+body {
+  font-family: var(--font-family-primary);
+  /* color: var(--color-text-primary); */
+  background-color: var(--color-background);
+}
+
+a,
+button {
+  cursor: pointer;
+}
+
+.str-video__participant-details__name,
+.str-video__generic-menu,
+.str-video__notification__message,
+.str-video__participant-list-header__title,
+.str-video__participant-list .str-video__participant-list__content-header,
+.str-video__device-settings {
+  color: white;
+}
+
+.str-video {
+  --str-video__primary-color: #9255ee;
+  --str-video__secondary-color: #90ee02;
+  --str-video__text-color1: #ffffff;
+  --str-video__border-radius-circle: 15px;
+}
+
+.str-video__paginated-grid-layout {
+  min-height: 500px;
+}
+
+/* ================================================= */
+/* PARTICIPANT LIST                                  */
+/* ================================================= */
+.str-video__participant-listing-item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--str-video__spacing-sm);
+  padding-block: 0.5rem;
+  width: 100%;
+  align-items: center;
+}
+
+.str-video__participant-listing-item .str-video__call-controls__button {
+  padding: unset;
+}
+
+.str-video__participant-listing-item .str-video__text-button,
+.str-video__participant-listing-item__display-name {
+  flex: 1;
+  color: white;
+}
+
+.str-video__participant-avatar {
+  display: flex;
+  align-items: center;
+  gap: var(--str-video__spacing-sm);
+}
+
+.str-video__participant-listing-item__media-indicator-group {
+  display: flex;
+  align-items: center;
+  gap: var(--str-video__spacing-sm);
+}
+
+.str-video__participant-listing-item__icon {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.str-video__participant-list {
+  padding: 1.2rem;
+}
+
+input[type='date']::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 12px;
+  cursor: pointer;
+}
+
+input[type='date'] {
+  position: relative;
+}
+
+.react-international-phone-input-container {
+  border-radius: 0.75rem !important;
+  width: 100%;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.rdp-weekdays {
+  display: flex;
+  justify-content: space-around;
+}
+.rdp-button_previous {
+  background-color: white !important;
+  border-radius: 4px;
+}
+
+.rdp-button_next {
+  background-color: white !important;
+  border-radius: 4px;
+}
+select option {
+  background-color: #0f172a;
+  color: white;
+}
+
+select option:hover,
+select option:checked {
+  background-color: #22c55e;
+  color: white;
+  border-radius: 2px;
+}
+
+select option:hover {
+  background-color: #22c55e !important;
+}
+
+input[type='time']::-webkit-calendar-picker-indicator {
+  position: absolute;
+  left: 3;
+
+  filter: invert(1);
+}
+.time-input {
+  color-scheme: dark;
+}
+
+.time-input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.time-input::-webkit-datetime-edit {
+  color: #f1f5f9;
+}
+
+.time-input::-webkit-datetime-edit-fields-wrapper {
+  color: #f1f5f9;
+}
+
+/* Force Google Places Autocomplete dropdown above everything */
+.pac-container {
+  z-index: 99999 !important;
+  pointer-events: auto !important;
+}
+
+.time-input::-webkit-datetime-edit-hours-field,
+.time-input::-webkit-datetime-edit-minutes-field,
+.time-input::-webkit-datetime-edit-ampm-field,
+.time-input::-webkit-datetime-edit-text {
+  color: #f1f5f9;
+}
+
+.time-input::-webkit-datetime-edit-hours-field:focus,
+.time-input::-webkit-datetime-edit-minutes-field:focus,
+.time-input::-webkit-datetime-edit-ampm-field:focus {
+  background-color: #22c55e;
+  color: #000;
+  border-radius: 2px;
+  outline: none;
+}
+
+.swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background-color: #22c55e !important;
+  opacity: 0.3;
+  transition: all 0.3s ease;
+}
+
+.swiper-pagination-bullet-active {
+  width: 10px;
+  height: 10px;
+  opacity: 1;
+}
+
+/* Hide scrollbar but keep scroll functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE & Edge */
+  scrollbar-width: none; /* Firefox */
+}
+html {
+  scroll-behavior: smooth;
+}
+.animate-float-up {
+  animation: floatUp 2s ease-out forwards;
+}
+/* ── Livestream reaction animations ─────────────────────────────────────────── */
+
+@keyframes float-up {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: translateY(-20px) scale(1.3);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-90px) scale(0.9);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-130px) scale(0.7);
+    opacity: 0;
+  }
+}
+
+@keyframes float-up-left {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: translateY(-20px) translateX(-8px) scale(1.3);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-90px) translateX(-18px) scale(0.9);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-130px) translateX(-24px) scale(0.7);
+    opacity: 0;
+  }
+}
+
+@keyframes float-up-right {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: translateY(-20px) translateX(8px) scale(1.3);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-90px) translateX(18px) scale(0.9);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-130px) translateX(24px) scale(0.7);
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.4);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.str-video__livestream-layout__wrapper
+  .str-video__livestream-layout__overlay
+  .str-video__livestream-layout__live-badge {
+  background-color: #00c753 !important;
+}
+
+.buttoncolor .lite-youtube > .lyt-playbtn {
+  filter: none !important;
+}
+
+lite-youtube > .lyt-playbtn {
+  filter: none !important;
+}
+lite-youtube {
+  max-width: 100% !important;
+}
