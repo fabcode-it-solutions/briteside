@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node api.js && next dev --turbopack",
-    "build": "node api.js && next build --turbopack",
+    "dev": "node init && next dev --turbopack",
+    "build": "node init && next build --turbopack",
     "format": "prettier --write .",
-    "start": "node api.js && next start",
+    "start": "node init && next start",
     "lint": "eslint"
   },
   "dependencies": {
